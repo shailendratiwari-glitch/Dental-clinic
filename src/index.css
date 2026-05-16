@@ -1,3 +1,6 @@
+/* ── Google Fonts Import ─────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -5,7 +8,12 @@
 }
 
 :root {
-  --primary-blue: #1a6fc4;
+  /* Client Specific Theme Updates */
+  --primary-blue: #0062cc;                  /* slightly darker for better contrast */
+  --primary-blue-10: rgba(0, 120, 248, 0.1);  /* Low opacity for input tints */
+  --primary-blue-20: rgba(0, 120, 248, 0.2);  /* Low opacity for designer borders */
+  
+  /* Layout Colors */
   --light-blue: #e8f4fd;
   --dark-blue: #0d4a8a;
   --accent-blue: #4da6e8;
@@ -13,6 +21,10 @@
   --black: #111111;
   --gray: #555555;
   --light-gray: #f5f5f5;
+  
+  /* Typography Variables */
+  --heading-font: 'Lora', serif;
+  --body-font: 'DM Sans', sans-serif;
 }
 
 html {
@@ -20,16 +32,38 @@ html {
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--body-font);
   background-color: var(--white);
   color: var(--black);
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 section {
   padding: 80px 20px;
 }
-/* ── Navbar responsive ───────────────────────── */
+
+/* ── Typography Hierarchy ────────────────────── */
+h1, h2, h3, h4, h5, h6, .designer-heading {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* "Very small texts centered" Eyebrow Style */
+.eyebrow-text {
+  font-family: var(--body-font);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary-blue);
+  font-weight: 700;
+  text-align: center;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ── Navbar Responsive ───────────────────────── */
 .desktop-nav {
   display: flex !important;
 }
@@ -54,12 +88,164 @@ section {
   }
 }
 
-/* ── Smooth scroll ───────────────────────────── */
-html {
-  scroll-behavior: smooth;
+/* ── Premium Two-Doctor Layout & Hero ────────── */
+.hero-section {
+  position: relative;
+  background: url('your-clinic-bg.jpg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* ── Prevent layout shift ────────────────────── */
-body {
-  overflow-x: hidden;
+/* Depth overlay style inspired by Mayo/Musk Clinics */
+.hero-gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.95) 100%);
+  z-index: 1;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+/* Flexbox to keep two primary doctors perfectly equal */
+.doctors-equal-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 40px auto;
+  flex-wrap: wrap;
+}
+
+.doctor-profile-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+  flex: 1;
+  max-width: 280px;
+  transition: transform 0.3s ease;
+}
+
+.doctor-profile-card:hover {
+  transform: translateY(-5px);
+}
+
+.doctor-profile-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+/* ── Lead Capture Popup Layout (Hair. Skin. Body Style) ── */
+.popup-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-modal-content {
+  background-color: var(--white);
+  padding: 48px 32px;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 440px;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.popup-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--gray);
+}
+
+.popup-form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.popup-form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  border: 1px solid var(--primary-blue-20);
+  background-color: var(--primary-blue-10);
+  border-radius: 12px;
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.popup-form-group input:focus {
+  border-color: var(--primary-blue);
+}
+
+.popup-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary-blue);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-family: var(--body-font);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.popup-submit-btn:hover {
+  background-color: #0062cc;
+}
+/* ── Premium Hero Background Overlay Layer ── */
+.premium-hero-bg {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* The structural trick: background layer stays behind everything */
+.premium-hero-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Replace this URL with Saksham's chosen high-res dental clinic asset */
+  background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2000&auto=format&fit=crop');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  /* Adjust the color opacity here. 0.85 to 0.92 gives it that deep, elegant shield look */
+  background-color: rgba(255, 255, 255, 0.88); 
+  background-blend-mode: overlay;
+  z-index: -1; 
 }

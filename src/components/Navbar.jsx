@@ -238,9 +238,9 @@ const Navbar = () => {
   return (
     <>
       {/* ── Top Navbar ── */}
-      <nav style={styles.navbar}>
+      <nav style={styles.navbar} className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         {/* Logo */}
-        <a href="#home" style={styles.logo}>
+        <a href="#home" style={styles.logo} className="logo">
           <FaTooth style={styles.logoIcon} />
           BrightSmile
         </a>
@@ -263,6 +263,7 @@ const Navbar = () => {
             <a
               href="#consult"
               style={styles.ctaBtn}
+              className="cta-btn"
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = '#0d4a8a'
                 e.currentTarget.style.transform = 'scale(1.05)'
@@ -303,6 +304,7 @@ const Navbar = () => {
           <a
             href="#home"
             style={styles.sidebarLogo}
+            className="logo"
             onClick={() => setMenuOpen(false)}
           >
             <FaTooth style={{ fontSize: '1.3rem' }} />

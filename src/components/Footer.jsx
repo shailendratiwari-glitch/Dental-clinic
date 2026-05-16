@@ -28,7 +28,7 @@ const Footer = () => {
     },
     logoIcon: { fontSize: '1.5rem' },
     tagline: {
-      color: '#94a3b8',
+      color: 'var(--footer-faint)',
       fontSize: '0.9rem',
       lineHeight: '1.7',
       marginBottom: '20px',
@@ -91,7 +91,7 @@ const Footer = () => {
       flexShrink: 0,
     },
     contactText: {
-      color: '#94a3b8',
+      color: 'var(--footer-faint)',
       fontSize: '0.9rem',
       lineHeight: '1.6',
     },
@@ -104,7 +104,7 @@ const Footer = () => {
       gap: '10px',
     },
     copyright: {
-      color: '#64748b',
+      color: 'var(--footer-faint)',
       fontSize: '0.85rem',
     },
     bottomLinks: {
@@ -112,7 +112,7 @@ const Footer = () => {
       gap: '20px',
     },
     bottomLink: {
-      color: '#64748b',
+      color: 'var(--footer-faint)',
       fontSize: '0.85rem',
       textDecoration: 'none',
       transition: 'color 0.3s',
@@ -195,13 +195,13 @@ const Footer = () => {
                     href={`#${link.toLowerCase().replace(' ', '')}`}
                     style={styles.link}
                     onMouseEnter={(e) => {
-                      e.target.style.color = '#4da6e8'
-                      e.target.style.paddingLeft = '8px'
-                    }}
-                    onMouseLeave={(e) => {
-                      e.target.style.color = '#94a3b8'
-                      e.target.style.paddingLeft = '0'
-                    }}
+                          e.target.style.color = 'var(--accent-blue)'
+                          e.target.style.paddingLeft = '8px'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.target.style.color = 'var(--footer-faint)'
+                          e.target.style.paddingLeft = '0'
+                        }}
                   >
                     → {link}
                   </a>
@@ -223,11 +223,11 @@ const Footer = () => {
                     href="#services"
                     style={styles.link}
                     onMouseEnter={(e) => {
-                      e.target.style.color = '#4da6e8'
+                      e.target.style.color = 'var(--accent-blue)'
                       e.target.style.paddingLeft = '8px'
                     }}
                     onMouseLeave={(e) => {
-                      e.target.style.color = '#94a3b8'
+                      e.target.style.color = 'var(--footer-faint)'
                       e.target.style.paddingLeft = '0'
                     }}
                   >
@@ -282,8 +282,8 @@ const Footer = () => {
                 key={l}
                 href="#"
                 style={styles.bottomLink}
-                onMouseEnter={(e) => (e.target.style.color = '#4da6e8')}
-                onMouseLeave={(e) => (e.target.style.color = '#64748b')}
+                onMouseEnter={(e) => (e.target.style.color = 'var(--accent-blue)')}
+                onMouseLeave={(e) => (e.target.style.color = 'var(--footer-faint)')}
               >
                 {l}
               </a>

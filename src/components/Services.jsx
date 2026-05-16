@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React from 'react'
 import {
   FaTooth,
   FaSmile,
@@ -6,12 +6,9 @@ import {
   FaShieldAlt,
   FaMicroscope,
   FaBaby,
-  FaArrowRight,
 } from 'react-icons/fa'
 
 const Services = () => {
-  const [hovered, setHovered] = useState(null)
-
   const services = [
     {
       icon: <FaTooth />,
@@ -52,17 +49,11 @@ const Services = () => {
   ]
 
   const styles = {
-    section: {
-      backgroundColor: '#f5f9ff',
-    },
-    inner: {
-    },
-    header: {
-      textAlign: 'center',
-      marginBottom: '55px',
-    },
+    section: { backgroundColor: '#f5f9ff' },
+    inner: {},
+    header: { textAlign: 'center', marginBottom: '55px' },
     sectionLabel: {
-      color: '#1a6fc4',
+      color: 'var(--primary-blue)',
       fontWeight: '700',
       fontSize: '0.9rem',
       letterSpacing: '2px',
@@ -82,58 +73,42 @@ const Services = () => {
       margin: '0 auto',
       lineHeight: '1.7',
     },
-    grid: {
-      display: 'grid',
-      gap: '25px',
-    },
-    card: (isHovered, color) => ({
-      backgroundColor: isHovered ? color : '#ffffff',
+    grid: { display: 'grid', gap: '25px' },
+    card: (color) => ({
+      backgroundColor: '#ffffff',
       borderRadius: '20px',
       padding: '35px 28px',
-      cursor: 'pointer',
-      transition: 'all 0.3s ease',
-      boxShadow: isHovered
-        ? `0 20px 50px rgba(26,111,196,0.25)`
-        : '0 5px 20px rgba(0,0,0,0.07)',
-      transform: isHovered ? 'translateY(-8px)' : 'translateY(0)',
-      border: `2px solid ${isHovered ? color : '#e8f4fd'}`,
+      cursor: 'default',
+      transition: 'none',
+      boxShadow: '0 5px 20px rgba(0,0,0,0.07)',
+      transform: 'none',
+      border: '2px solid #e8f4fd',
     }),
-    iconWrapper: (isHovered, color) => ({
+    iconWrapper: (color) => ({
       width: '60px',
       height: '60px',
-      backgroundColor: isHovered ? 'rgba(255,255,255,0.2)' : '#e8f4fd',
+      backgroundColor: '#e8f4fd',
       borderRadius: '15px',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       marginBottom: '20px',
       fontSize: '1.5rem',
-      color: isHovered ? '#ffffff' : color,
-      transition: 'all 0.3s',
+      color: color,
     }),
-    cardTitle: (isHovered) => ({
+    cardTitle: () => ({
       fontSize: '1.15rem',
       fontWeight: '700',
-      color: isHovered ? '#ffffff' : '#111111',
+      color: '#111111',
       marginBottom: '10px',
-      transition: 'color 0.3s',
     }),
-    cardDesc: (isHovered) => ({
+    cardDesc: () => ({
       fontSize: '0.9rem',
-      color: isHovered ? 'rgba(255,255,255,0.85)' : '#555555',
+      color: '#555555',
       lineHeight: '1.7',
       marginBottom: '18px',
-      transition: 'color 0.3s',
     }),
-    learnMore: (isHovered) => ({
-      display: 'flex',
-      alignItems: 'center',
-      gap: '6px',
-      color: isHovered ? '#ffffff' : '#1a6fc4',
-      fontWeight: '600',
-      fontSize: '0.9rem',
-      transition: 'color 0.3s',
-    }),
+    /* Removed learnMore block — static cards without CTA text */
   }
 
   return (
@@ -155,20 +130,14 @@ const Services = () => {
             <div
               key={index}
               className="service-card"
-              style={styles.card(hovered === index, service.color)}
-              onMouseEnter={() => setHovered(index)}
-              onMouseLeave={() => setHovered(null)}
+              style={styles.card(service.color)}
             >
-              <div style={styles.iconWrapper(hovered === index, service.color)}>
+              <div style={styles.iconWrapper(service.color)}>
                 {service.icon}
               </div>
-              <h3 style={styles.cardTitle(hovered === index)}>
-                {service.title}
-              </h3>
-              <p style={styles.cardDesc(hovered === index)}>{service.desc}</p>
-              <div style={styles.learnMore(hovered === index)}>
-                Learn More <FaArrowRight style={{ fontSize: '0.8rem' }} />
-              </div>
+              <h3 style={styles.cardTitle()}>{service.title}</h3>
+              <p style={styles.cardDesc()}>{service.desc}</p>
+              {/* Learn More removed per request */}
             </div>
           ))}
         </div>

@@ -1,10 +1,13 @@
 import { FaArrowRight, FaPhoneAlt, FaStar } from 'react-icons/fa'
 
+// High-quality equal status doctor images (Updated DOC2 with a working, high-res portrait link)
+const DOC1 = 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=600&auto=format&fit=crop';
+const DOC2 = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600&auto=format&fit=crop';
+
 const Home = () => {
   const styles = {
     section: {
       minHeight: '100vh',
-      background: 'linear-gradient(135deg, #ffffff 0%, #e8f4fd 50%, #ffffff 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -19,28 +22,30 @@ const Home = () => {
       display: 'inline-flex',
       alignItems: 'center',
       gap: '8px',
-      backgroundColor: '#e8f4fd',
-      color: '#1a6fc4',
-      padding: '8px 18px',
+      backgroundColor: 'rgba(0, 120, 248, 0.08)',
+      color: '#0078F8',
+      padding: '6px 16px',
       borderRadius: '20px',
-      fontSize: '0.85rem',
+      fontSize: '0.8rem',
       fontWeight: '600',
       marginBottom: '20px',
-      border: '1px solid #4da6e8',
+      border: '1px solid rgba(0, 120, 248, 0.15)',
+      textTransform: 'uppercase',
+      letterSpacing: '1px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 5vw, 3.2rem)',
-      fontWeight: '800',
+      fontSize: 'clamp(2.2rem, 5vw, 3.4rem)',
+      fontWeight: '700',
       color: '#111111',
       lineHeight: '1.2',
       marginBottom: '20px',
     },
     highlight: {
-      color: '#1a6fc4',
+      color: '#0078F8',
     },
     subText: {
       fontSize: '1.05rem',
-      color: '#555555',
+      color: '#444444',
       marginBottom: '35px',
       lineHeight: '1.8',
     },
@@ -54,30 +59,31 @@ const Home = () => {
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
-      backgroundColor: '#1a6fc4',
+      backgroundColor: '#0078F8',
       color: '#ffffff',
       padding: '14px 28px',
       borderRadius: '30px',
       textDecoration: 'none',
       fontWeight: '600',
       fontSize: '1rem',
-      transition: 'all 0.3s',
+      transition: 'all 0.3s ease',
       border: 'none',
       cursor: 'pointer',
+      boxShadow: '0 10px 20px rgba(0, 120, 248, 0.15)',
     },
     secondaryBtn: {
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
       backgroundColor: 'transparent',
-      color: '#1a6fc4',
+      color: '#0078F8',
       padding: '14px 28px',
       borderRadius: '30px',
       textDecoration: 'none',
       fontWeight: '600',
       fontSize: '1rem',
-      border: '2px solid #1a6fc4',
-      transition: 'all 0.3s',
+      border: '2px solid #0078F8',
+      transition: 'all 0.3s ease',
       cursor: 'pointer',
     },
     stats: {
@@ -86,12 +92,12 @@ const Home = () => {
       flexWrap: 'wrap',
     },
     statItem: {
-      textAlign: 'center',
+      textAlign: 'left',
     },
     statNumber: {
       fontSize: '1.8rem',
-      fontWeight: '800',
-      color: '#1a6fc4',
+      fontWeight: '700',
+      color: '#0078F8',
       display: 'block',
     },
     statLabel: {
@@ -99,46 +105,50 @@ const Home = () => {
       color: '#555555',
       fontWeight: '500',
     },
+    /* ── Two Equal Primary Doctors Structural Layout ── */
     imageBox: {
-      flex: '1 1 300px',
-      maxWidth: '450px',
-      position: 'relative',
+      flex: '1 1 450px',
+      maxWidth: '550px',
     },
-    imageWrapper: {
-      backgroundColor: '#e8f4fd',
-      borderRadius: '30px',
-      padding: '30px',
-      textAlign: 'center',
-      position: 'relative',
-      boxShadow: '0 20px 60px rgba(26,111,196,0.15)',
-    },
-    floatCard: {
-      position: 'absolute',
-      backgroundColor: '#ffffff',
-      borderRadius: '15px',
-      padding: '12px 18px',
-      boxShadow: '0 8px 25px rgba(0,0,0,0.12)',
+    doctorsWrapper: {
       display: 'flex',
+      gap: '20px',
       alignItems: 'center',
-      gap: '10px',
+      justifyContent: 'center',
     },
-    emoji: {
-      fontSize: '4rem',
-      display: 'block',
-      marginBottom: '10px',
+    doctorFrame: {
+      flex: '1',
+      textAlign: 'center',
     },
     doctorImage: {
-      fontSize: '8rem',
-      lineHeight: '1',
+      width: '100%',
+      height: '340px',
+      objectFit: 'cover',
+      borderRadius: '24px',
+      boxShadow: '0 15px 35px rgba(0, 0, 0, 0.08)',
+      backgroundColor: '#f9f9f9',
+      display: 'block',
+      marginBottom: '12px',
     },
+    docName: {
+      fontSize: '1.05rem',
+      fontWeight: '600',
+      color: '#111111',
+    },
+    docSubtitle: {
+      fontSize: '0.85rem',
+      color: '#0078F8',
+      fontWeight: '500',
+    }
   }
 
   return (
-    <div className="hero-section section-wrapper section-padding" style={styles.section}>
-      {/* Left Content */}
+    <div className="hero-section premium-hero-bg section-wrapper section-padding" style={styles.section}>
+      
+      {/* Left Column Content */}
       <div style={styles.content} className="hero-content">
         <div style={styles.badge}>
-          <FaStar style={{ color: '#f59e0b' }} />
+          <FaStar style={{ color: '#f59e0b', marginRight: '2px' }} />
           Rated #1 Dental Clinic 2024
         </div>
 
@@ -157,25 +167,26 @@ const Home = () => {
           <a
             href="#consult"
             style={styles.primaryBtn}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = '#0d4a8a')
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.backgroundColor = '#1a6fc4')
-            }
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#0062cc';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#0078F8';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
             Book Appointment <FaArrowRight />
           </a>
+          
           <a
             href="tel:+1234567890"
             style={styles.secondaryBtn}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#1a6fc4'
-              e.currentTarget.style.color = '#ffffff'
+              e.currentTarget.style.backgroundColor = 'rgba(0, 120, 248, 0.04)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'transparent'
-              e.currentTarget.style.color = '#1a6fc4'
+              e.currentTarget.style.backgroundColor = 'transparent';
             }}
           >
             <FaPhoneAlt /> Call Us Now
@@ -197,49 +208,27 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Right Image Box */}
+      {/* Right Column: Equal Weight Primary Doctors Panel */}
       <div style={styles.imageBox} className="hero-image-box">
-        <div style={styles.imageWrapper} className="hero-image-wrapper">
-          <div style={styles.doctorImage}>🦷</div>
-          <p style={{ color: '#1a6fc4', fontWeight: '600', marginTop: '15px' }}>
-            Advanced Dental Technology
-          </p>
-          <p style={{ color: '#555', fontSize: '0.9rem', marginTop: '8px' }}>
-            Painless & Modern Treatment
-          </p>
-
-          {/* Float Cards */}
-          <div
-            className="hero-float-card top-right"
-            style={styles.floatCard}
-          >
-            <span style={{ fontSize: '1.5rem' }}>⭐</span>
-            <div>
-              <div style={{ fontWeight: '700', fontSize: '0.85rem' }}>
-                4.9 / 5.0
-              </div>
-              <div style={{ fontSize: '0.75rem', color: '#555' }}>
-                Patient Rating
-              </div>
-            </div>
+        <div style={styles.doctorsWrapper}>
+          
+          {/* Doctor Column 1 */}
+          <div style={styles.doctorFrame}>
+            <img src={DOC1} alt="Dr. Alex Rivera" style={styles.doctorImage} />
+            <div style={styles.docName}>Dr. Alex Rivera</div>
+            <div style={styles.docSubtitle}>Cosmetic Dentist</div>
           </div>
 
-          <div
-            className="hero-float-card bottom-left"
-            style={styles.floatCard}
-          >
-            <span style={{ fontSize: '1.5rem' }}>✅</span>
-            <div>
-              <div style={{ fontWeight: '700', fontSize: '0.85rem' }}>
-                ISO Certified
-              </div>
-              <div style={{ fontSize: '0.75rem', color: '#555' }}>
-                Clinic Standards
-              </div>
-            </div>
+          {/* Doctor Column 2 */}
+          <div style={styles.doctorFrame}>
+            <img src={DOC2} alt="Dr. Sarah Jenkins" style={styles.doctorImage} />
+            <div style={styles.docName}>Dr. Sarah Jenkins</div>
+            <div style={styles.docSubtitle}>Orthodontist</div>
           </div>
+
         </div>
       </div>
+
     </div>
   )
 }

@@ -9,12 +9,30 @@
   --light-gray: #f5f5f5;
   --border: #e2e8f0;
   --footer-bg: #0a1628;
-  --footer-faint: #94a3b8;
+  --footer-faint: #cbd5e1; /* improved contrast for footer text/links */
+}
+
+/* Enhanced branding + utility styles */
+:root {
+  --gradient-1: linear-gradient(90deg,#0066cc 0%, #1a6fc4 50%, #4da6e8 100%);
+  --glass: rgba(255,255,255,0.6);
+  --soft-shadow: 0 12px 36px rgba(13,74,138,0.12);
 }
 
 /* Layout helpers */
 .main-content {
   margin-top: 80px;
+}
+
+/* Ensure anchored sections are not hidden behind fixed navbar */
+section {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+  section {
+    scroll-margin-top: 80px;
+  }
 }
 
 .section-wrapper {
@@ -35,6 +53,30 @@
 @media (max-width: 768px) {
   .section-padding {
     padding: 60px 20px;
+  }
+}
+
+/* Tighter, more consistent spacing for headings and sections */
+.section-wrapper h2 {
+  font-size: clamp(1.4rem, 3.4vw, 2.25rem);
+  margin-bottom: 12px;
+}
+.section-wrapper p {
+  color: var(--gray);
+}
+
+/* Improve card spacing on small screens */
+@media (max-width: 540px) {
+  .service-card {
+    padding: 22px 18px;
+  }
+
+  .hero-content {
+    padding: 8px 6px;
+  }
+
+  .about-image-box, .hero-image-wrapper {
+    padding: 20px;
   }
 }
 
@@ -67,21 +109,62 @@
   font-size: 1.4rem;
 }
 
+/* Gradient logo treatment (overrides inline color when needed) */
+.navbar .logo {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text;
+  text-decoration: none;
+}
+
+/* Primary / secondary button utilities */
+.btn-primary, .cta-btn, .primary-btn {
+  background: var(--gradient-1);
+  color: #fff !important;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(26,111,196,0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover, .cta-btn:hover, .primary-btn:hover {
+  transform: translateY(-3px);
+  --max-width: 1200px;
+  --container-pad: 24px;
+  --nav-height: 80px;
+  box-shadow: 0 18px 40px rgba(26,111,196,0.22);
+}
+
+.btn-outline, .secondary-btn {
+  background: transparent;
+  color: var(--primary-blue);
+  border: 2px solid rgba(26,111,196,0.12);
+  padding: 10px 18px;
+  border-radius: 999px;
+  transition: background-color 0.2s, transform 0.18s;
+  margin-top: var(--nav-height);}
+.btn-outline:hover, .secondary-btn:hover {
+  background-color: rgba(26,111,196,0.06);
+  transform: translateY(-2px);
+  width: min(var(--max-width), 100%);
+  margin: 0 auto;
+  padding-inline: var(--container-pad);
 .navbar .desktop-nav {
   display: flex;
   list-style: none;
-  gap: 35px;
+  padding: clamp(40px, 6vw, 90px) var(--container-pad);
   align-items: center;
 }
 
 .navbar .desktop-nav a {
-  text-decoration: none;
+    padding: clamp(32px, 5.5vw, 70px) calc(var(--container-pad) - 6px);
   color: var(--black);
   font-weight: 500;
   font-size: 1rem;
   transition: color 0.3s;
 }
-
+    padding: clamp(24px, 6vw, 60px) calc(var(--container-pad) - 8px);
 .navbar .desktop-nav a:hover {
   color: var(--primary-blue);
 }
@@ -94,9 +177,10 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
+img { max-width: 100%; height: auto; display: block; }
   transition: background-color 0.3s, transform 0.2s;
 }
-
+  min-height: calc(100vh - var(--nav-height));
 .navbar .desktop-nav .cta-btn:hover {
   background-color: var(--dark-blue);
 }
@@ -104,21 +188,21 @@
 .hamburger-btn {
   display: none;
   font-size: 1.5rem;
-  color: var(--primary-blue);
-  cursor: pointer;
+  width: min(640px, 100%);
+  flex: 1 1 clamp(320px, 40%, 520px);
   background: none;
   border: none;
 }
-
-.mobile-menu {
+  flex: 1 1 clamp(260px, 40%, 520px);
+  max-width: 520px;
   position: fixed;
   top: 0;
   right: -100%;
-  width: 280px;
-  height: 100vh;
-  background-color: var(--white);
-  box-shadow: -5px 0 20px rgba(0,0,0,0.12);
-  transition: right 0.3s ease;
+  display: flex;
+  gap: clamp(18px, 4vw, 60px);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   z-index: 1001;
   padding: 80px 26px 28px;
   display: flex;
@@ -160,10 +244,34 @@
 /* Hero */
 .hero-section {
   min-height: calc(100vh - 80px);
-  background: linear-gradient(135deg, #ffffff 0%, #e8f4fd 50%, #ffffff 100%);
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+}
+
+/* Background image specifically for the Home page (not generic hero) */
+.home-page-bg {
+  background-image: linear-gradient(rgba(255,255,255,0.25), rgba(255,255,255,0.25)), url('https://images.unsplash.com/photo-1588774066267-7b6a1f1c2e6f?q=80&w=1600&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.home-page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255,255,255,0.55); /* average opacity overlay */
+  pointer-events: none;
+}
+
+.home-page-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 300px at 10% 10%, rgba(77,166,232,0.04), transparent 20%), radial-gradient(500px 250px at 90% 70%, rgba(26,111,196,0.03), transparent 25%);
+  pointer-events: none;
 }
 
 .hero-content {
@@ -215,6 +323,12 @@
   text-align: center;
   position: relative;
   box-shadow: 0 20px 60px rgba(26,111,196,0.15);
+}
+
+.hero-image-wrapper img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
 }
 
 .hero-float-card {
@@ -289,6 +403,22 @@
   box-shadow: 0 5px 20px rgba(0,0,0,0.07);
 }
 
+.service-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(77,166,232,0.02), transparent 30%);
+  pointer-events: none;
+}
+.service-card .service-icon {
+  transition: background 0.28s;
+}
+
 .service-icon {
   width: 60px;
   height: 60px;
@@ -327,6 +457,10 @@
   border-radius: 25px;
   padding: 40px;
   box-shadow: 0 10px 40px rgba(26,111,196,0.1);
+}
+
+.consult-form input:focus, .consult-form select:focus, .consult-form textarea:focus {
+  box-shadow: 0 6px 18px rgba(26,111,196,0.08);
 }
 
 .consult-form-grid {
@@ -368,6 +502,14 @@
 .site-footer {
   background-color: var(--footer-bg);
   color: var(--white);
+}
+
+.site-footer a { color: inherit; }
+
+.footer-grid .logo {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent !important;
 }
 
 .footer-grid {
